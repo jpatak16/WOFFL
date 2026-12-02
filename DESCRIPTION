@@ -4,11 +4,13 @@ Title: WOFFL Analysis
 Version: 0.0.0.9000
 Description: Fantasy football data analysis and automation.
 Imports:
+    aws.s3,
     base64enc,
     DBI,
     dplyr,
     gt,
     htmltools,
+    httr,
     processx,
     RPostgres,
     webshot2
