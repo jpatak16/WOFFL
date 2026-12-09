@@ -374,11 +374,9 @@ crown_playoff_streak <- crown_playoffs |>
     .by = owner_id
   ) |>
   mutate(
-    playoff_streak_points = case_when(
-      is.na(playoff_streak) ~ 0,
-      playoff_streak == 0L ~ 0,
-      TRUE ~ PLAYOFF_STREAK_POINTS[playoff_streak]
-    )
+    playoff_streak_points = c(0, PLAYOFF_STREAK_POINTS)[
+      coalesce(playoff_streak, 0L) + 1L
+    ]
   )
 
 # Bonus: Grand Slam
