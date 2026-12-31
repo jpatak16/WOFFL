@@ -82,7 +82,7 @@ history <- with_database(
       "),
 
       placements = DBI::dbGetQuery(con, "
-        SELECT team_id, place, tied
+        SELECT team_id, place
         FROM season_final_placement
       "),
 
@@ -402,7 +402,7 @@ display <- selected |>
       relative_scoring, scoring_metric_rank, scoring_metric_tied,
       is_scoring = TRUE
     ),
-    finish = format_ordinal(place, tied)
+    finish = format_ordinal(place)
   )
 
 ink <- "#292B2D"
