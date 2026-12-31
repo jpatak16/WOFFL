@@ -202,7 +202,7 @@ crown_finishes <- crown_teams |>
   ) |>
   left_join(
     crown_data$placements |>
-      select(team_id, place, tied),
+      select(team_id, place),
     by = "team_id",
     relationship = "one-to-one"
   ) |>
@@ -211,8 +211,7 @@ crown_finishes <- crown_teams |>
     .by = season
   ) |>
   mutate(
-    place = if_else(season_complete, place, NA_integer_),
-    tied = if_else(season_complete, tied, NA)
+    place = if_else(season_complete, place, NA_integer_)
   ) |>
   mutate(
     n_tied = if_else(is.na(place), NA_integer_, n()),
@@ -499,7 +498,7 @@ crown_week <- crown_teams |>
 # Combine season-level scoring
 crown_season_scores <- crown_finishes |>
   select(
-    season, owner_id, place, tied, season_complete, finish_points
+    season, owner_id, place, season_complete, finish_points
   ) |>
   semi_join(
     crown_results |> distinct(season),
@@ -1323,22 +1322,36 @@ render_consolation_cell <- function(owner_id, consolation_points) {
       'color:#A69DA5;">&mdash;</div>'
     )
   } else {
-    banner <- sprintf(
-      paste0(
-        '<div style="flex:1;background:%s;',
-        'color:#1D171B;padding:7px 6px;text-align:center;">',
-          '<div style="font-family:Space Grotesk;',
-          'font-size:10px;font-weight:700;letter-spacing:0.5px;">',
-            'CONSOLIDATION CHAMP',
-          '</div>',
-          '<div style="font-family:Oxanium;',
-          'font-size:15px;font-weight:700;margin-top:3px;">',
-            '%s',
-          '</div>',
-        '</div>'
-      ),
-      CROWN_COLORS[["bonuses"]],
-      paste(championship_years, collapse = " &middot; ")
+    banner <- paste0(
+      '<div style="flex:1;position:relative;min-width:0;',
+      'background:#DED3E8;',
+      'clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),',
+      '50% 100%,0 calc(100% - 12px));',
+      'padding:2px;">',
+      
+      '<div style="background:linear-gradient(135deg,#C9BDD9,',
+      CROWN_COLORS[["bonuses"]], ',#9C8CAC);',
+      'clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),',
+      '50% 100%,0 calc(100% - 11px));',
+      'color:#1D171B;text-align:center;',
+      'padding:5px 4px 15px;">',
+      
+      '<div style="font-family:Space Grotesk;',
+      'font-size:9px;font-weight:700;',
+      'letter-spacing:0.6px;line-height:1.2;">',
+      'CONSOLIDATION<br>CHAMP',
+      '</div>',
+      
+      '<div style="height:1px;background:#746580;',
+      'margin:4px 15px;"></div>',
+      
+      '<div style="font-family:Oxanium;',
+      'font-size:15px;font-weight:700;">',
+      paste(championship_years, collapse = " &middot; "),
+      '</div>',
+      
+      '</div>',
+      '</div>'
     )
   }
 
